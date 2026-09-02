@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalhes da frase</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()">Fechar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="quote">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>{{ quote.data.anime.name }}</ion-card-subtitle>
+      <ion-card-title>{{ quote.data.character.name }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p class="quote">“{{ quote.data.content }}”</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list inset="true">
+    <ion-item>
+      <ion-label>
+        <h3>Anime</h3>
+        <p>{{ quote.data.anime.name }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h3>Personagem</h3>
+        <p>{{ quote.data.character.name }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

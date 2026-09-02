@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>AnimeChan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="atualizar($event)">
+    <ion-refresher-content
+      pullingText="Puxe para buscar outra frase"
+      refreshingSpinner="circles"
+      refreshingText="Atualizando..."
+    ></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Frases de Anime</h1>
+    </header>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-item>
+          <ion-input
+            label="Anime"
+            labelPlacement="stacked"
+            placeholder="Ex.: Naruto"
+            [(ngModel)]="anime"
+            (keyup.enter)="buscarPorAnime()"
+          ></ion-input>
+        </ion-item>
+
+        <div class="actions">
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="buscarPorAnime()"
+            [disabled]="carregando"
+          >
+            Buscar por anime
+          </ion-button>
+
+          <ion-button
+            expand="block"
+            (click)="buscarAleatoria()"
+            [disabled]="carregando"
+          >
+            {{ carregando ? 'Carregando...' : 'Frase aleatória' }}
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-text color="danger" *ngIf="erro">
+      <p class="erro">{{ erro }}</p>
+    </ion-text>
+
+    <app-card-component
+      *ngIf="quote"
+      [quote]="quote"
+      (selecionar)="selecionarQuote($event)"
+    ></app-card-component>
+
+    <ion-note *ngIf="quote" class="tap-hint">
+      Toque no card para abrir os detalhes.
+    </ion-note>
+
+    <section *ngIf="historico.length > 1">
+      <div class="section-header">
+        <h2>Últimas frases</h2>
+        <ion-button
+          size="small"
+          fill="clear"
+          color="danger"
+          (click)="confirmarLimparHistorico()"
+        >
+          Limpar
+        </ion-button>
+      </div>
+
+      <app-card-component
+        *ngFor="let item of historico.slice(1)"
+        [quote]="item"
+        (selecionar)="selecionarQuote($event)"
+      ></app-card-component>
+    </section>
+  </main>
+</ion-content>

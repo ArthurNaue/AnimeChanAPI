@@ -1,0 +1,14 @@
+<ion-card
+  *ngIf="quote"
+  class="quote-card"
+  (click)="selecionarQuote(quote)"
+>
+  <ion-card-header>
+    <ion-card-subtitle>{{ quote.data.anime.name }}</ion-card-subtitle>
+    <ion-card-title>{{ quote.data.character.name }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>“{{ quote.data.content }}”</p>
+  </ion-card-content>
+</ion-card>
